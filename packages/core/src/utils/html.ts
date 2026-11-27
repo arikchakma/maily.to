@@ -184,6 +184,86 @@ function setCellParagraphs(document: Document) {
   }
 }
 
+function removeComments(document: Document) {
+  const walker = document.createTreeWalker(
+    document.documentElement,
+    NodeFilter.SHOW_COMMENT
+  );
+  const comments: Comment[] = [];
+
+  while (walker.nextNode()) {
+    comments.push(walker.currentNode as Comment);
+  }
+
+  for (const comment of comments) {
+    comment.remove();
+  }
+}
+
+function isBlankText(node: ChildNode) {
+  return (
+    node.nodeName === 'BR' ||
+    (node.nodeType === Node.TEXT_NODE &&
+      !node.textContent?.replace(/[\s\u00a0]/g, ''))
+  );
+}
+
+function setTextDivs(document: Document) {
+  const divs = document.querySelectorAll<HTMLElement>(
+    `div[style]:not([${DATA_NODE_TYPE_KEY}])`
+  );
+
+  for (const div of Array.from(divs).reverse()) {
+    const children = Array.from(div.childNodes);
+    if (children.length > 0 && children.every(isBlankText)) {
+      div.replaceChildren();
+      continue;
+    }
+
+    if (!(children.every(isPhrasing) && div.textContent?.trim())) {
+      continue;
+    }
+
+    const paragraph = document.createElement('p');
+    paragraph.setAttribute(
+      'style',
+      stringifyInlineStyles(
+        mergeInlineStyles(
+          { margin: '0' },
+          parseInlineStyles(div.getAttribute('style') ?? '')
+        )
+      )
+    );
+    paragraph.append(...children);
+    div.replaceWith(paragraph);
+  }
+}
+
+function unwrapBodyDiv(document: Document) {
+  const [only, ...rest] = Array.from(document.body.children);
+  if (
+    rest.length > 0 ||
+    !(only instanceof HTMLElement) ||
+    only.tagName !== 'DIV' ||
+    only.hasAttribute(DATA_NODE_TYPE_KEY) ||
+    only.style.maxWidth ||
+    only.style.width ||
+    Array.from(only.childNodes).every(isPhrasing)
+  ) {
+    return;
+  }
+
+  const style = mergeInlineStyles(
+    parseInlineStyles(document.body.getAttribute('style') ?? ''),
+    parseInlineStyles(only.getAttribute('style') ?? '')
+  );
+  const merged = stringifyInlineStyles(style);
+  if (merged) {
+    document.body.setAttribute('style', merged);
+  }
+  only.replaceWith(...Array.from(only.childNodes));
+}
+
 function getSoleImage(anchor: HTMLElement) {
   const images = anchor.querySelectorAll('img');
 
@@ -332,8 +412,11 @@ export function getNormalizedHtml(html: string) {
 
   setRuleStyles(parsed);
   removeHidden(parsed);
+  removeComments(parsed);
+  unwrapBodyDiv(parsed);
   setLinkedImages(parsed);
   setVariables(parsed);
+  setTextDivs(parsed);
   setCellParagraphs(parsed);
 
   const style = getBodyStyle(parsed);

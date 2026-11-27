@@ -11,6 +11,7 @@ import { button } from './nodes/button';
 import { column } from './nodes/column';
 import { columns } from './nodes/columns';
 import { container } from './nodes/container';
+import { div } from './nodes/div';
 import { document } from './nodes/document';
 import { footer } from './nodes/footer';
 import { hardBreak } from './nodes/hard-break';
@@ -44,6 +45,7 @@ const MAILY_NODE_RENDERERS: Partial<Record<MailyNodeType, NodeRenderer>> = {
   [MAILY_NODE_TYPES.BODY]: body,
   [MAILY_NODE_TYPES.CONTAINER]: container,
   [MAILY_NODE_TYPES.SECTION]: section,
+  [MAILY_NODE_TYPES.DIV]: div,
   [MAILY_NODE_TYPES.COLUMNS]: columns,
   [MAILY_NODE_TYPES.COLUMN]: column,
   [MAILY_NODE_TYPES.PARAGRAPH]: paragraph,

@@ -27,6 +27,7 @@ export { VariableExtension } from './extensions/variable/variable';
 export { InlineImageExtension } from './extensions/inline-image/inline-image';
 export { InlineSpanExtension } from './extensions/inline-span/inline-span';
 export { SectionExtension } from './extensions/section/section';
+export { DivExtension } from './extensions/div/div';
 export { SlashCommandExtension } from './extensions/slash-command/slash-command';
 export { DEFAULT_SLASH_COMMANDS } from './extensions/slash-command/default-slash-commands';
 export { SpacerExtension } from './extensions/spacer/spacer';

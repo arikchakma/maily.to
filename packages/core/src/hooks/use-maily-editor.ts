@@ -35,6 +35,7 @@ import { ButtonExtension } from '~/extensions/button/button';
 import { ColumnExtension } from '~/extensions/columns/column';
 import { ColumnsExtension } from '~/extensions/columns/columns';
 import { ContainerExtension } from '~/extensions/container/container';
+import { DivExtension } from '~/extensions/div/div';
 import { Document } from '~/extensions/document/document';
 import { FooterExtension } from '~/extensions/footer/footer';
 import { HorizontalRuleExtension } from '~/extensions/horizontal-rule/horizontal-rule';
@@ -71,6 +72,7 @@ export const DEFAULT_EXTENSIONS: AnyExtension[] = [
   BodyExtension,
   ContainerExtension,
   SectionExtension,
+  DivExtension,
   RepeatExtension,
   ColumnsExtension,
   ColumnExtension,

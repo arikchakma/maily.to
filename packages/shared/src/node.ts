@@ -12,6 +12,7 @@ export const MAILY_NODE_TYPES = {
   BODY: 'body',
   CONTAINER: 'container',
   SECTION: 'section',
+  DIV: 'div',
   COLUMNS: 'columns',
   COLUMN: 'column',
   IMAGE: 'image',
@@ -102,6 +103,16 @@ export type SectionNode = BaseMailyNode & {
   attrs?: SectionAttributes;
   content: AnyMailyNode[];
   type: typeof MAILY_NODE_TYPES.SECTION;
+};
+
+export type DivAttributes = WithExtraAttrs & {
+  style?: string | null;
+};
+
+export type DivNode = BaseMailyNode & {
+  attrs?: DivAttributes;
+  content: AnyMailyNode[];
+  type: typeof MAILY_NODE_TYPES.DIV;
 };
 
 export type RepeatAttributes = WithVisibilityAttrs & {
@@ -421,6 +432,7 @@ export type AnyMailyNode =
   | ParagraphNode
   | RepeatNode
   | SectionNode
+  | DivNode
   | SpacerNode
   | TableCellNode
   | TableHeaderNode

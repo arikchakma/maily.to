@@ -565,4 +565,176 @@ describe('html import', () => {
       ['margin:8px', 1],
     ]);
   });
+
+  describe('styled divs', () => {
+    const bar =
+      '<div style="height:59px;border-radius:3px 3px 0 0;background-color:#ebebeb"></div>';
+    const chart = `<table><tr><td valign="bottom" style="height:104px;font-size:0;line-height:0">${bar}</td></tr></table>`;
+
+    it('keeps an empty styled div as a box', async () => {
+      const { ref } = await render({ content: chart });
+
+      const box = findNode({
+        node: ref.current!.getJSON() as AnyMailyNode,
+        type: 'div',
+      });
+
+      expect({
+        style: parseInlineStyles((box?.attrs?.style as string) ?? ''),
+        content: box?.content?.map((node) => [node.type, node.content]),
+      }).toEqual({
+        style: {
+          height: '59px',
+          borderRadius: '3px 3px 0 0',
+          backgroundColor: '#ebebeb',
+        },
+        content: [['paragraph', undefined]],
+      });
+    });
+
+    it('renders an empty box without its paragraph', async () => {
+      const { ref } = await render({ content: chart });
+
+      const html = await renderMaily(ref.current!.getJSON());
+      const rendered = new DOMParser().parseFromString(html, 'text/html');
+      const box = rendered.querySelector('td div');
+
+      expect({
+        height: (box as HTMLElement | null)?.style.height,
+        background: (box as HTMLElement | null)?.style.backgroundColor,
+        children: box?.childNodes.length,
+      }).toEqual({
+        height: '59px',
+        background: 'rgb(235, 235, 235)',
+        children: 0,
+      });
+    });
+
+    it('turns a div of text into a paragraph with its styles', async () => {
+      const source = `<table><tr><td><div style="margin:4px 0 0;font-size:22px;line-height:28px;font-weight:500;color:#101010">0.8%</div></td></tr></table>`;
+      const { ref } = await render({ content: source });
+
+      const document = ref.current!.getJSON() as AnyMailyNode;
+      const paragraph = findNode({ node: document, type: 'paragraph' });
+
+      expect({
+        div: findNode({ node: document, type: 'div' }),
+        style: parseInlineStyles((paragraph?.attrs?.style as string) ?? ''),
+      }).toEqual({
+        div: null,
+        style: {
+          margin: '4px 0 0',
+          fontSize: '22px',
+          lineHeight: '28px',
+          fontWeight: '500',
+          color: '#101010',
+        },
+      });
+    });
+
+    it('turns a text div with box styles into one paragraph', async () => {
+      const source = `<div style="margin:8px 0;padding:12px;background-color:#f4f4f5;font-size:13px">Card</div>`;
+      const { ref } = await render({ content: source });
+
+      const document = ref.current!.getJSON() as AnyMailyNode;
+      const paragraph = findNode({ node: document, type: 'paragraph' });
+
+      expect({
+        div: findNode({ node: document, type: 'div' }),
+        style: parseInlineStyles((paragraph?.attrs?.style as string) ?? ''),
+        text: paragraph?.content?.[0]?.text,
+      }).toEqual({
+        div: null,
+        style: {
+          margin: '8px 0',
+          padding: '12px',
+          backgroundColor: '#f4f4f5',
+          fontSize: '13px',
+        },
+        text: 'Card',
+      });
+    });
+
+    it('reads a text div that holds an html comment', async () => {
+      const source = `<div style="font-size:22px">Total: <!-- -->$5</div>`;
+      const { ref } = await render({ content: source });
+
+      const document = ref.current!.getJSON() as AnyMailyNode;
+      const paragraph = findNode({ node: document, type: 'paragraph' });
+
+      expect({
+        div: findNode({ node: document, type: 'div' }),
+        style: paragraph?.attrs?.style,
+        text: paragraph?.content?.map((node) => node.text).join(''),
+      }).toEqual({
+        div: null,
+        style: 'margin:0;font-size:22px',
+        text: 'Total: $5',
+      });
+    });
+
+    it('imports a spacer div that holds only a space as an empty box', async () => {
+      const source = `<div style="height:20px;line-height:20px;font-size:20px">&nbsp;</div>`;
+      const { ref } = await render({ content: source });
+
+      const html = await renderMaily(ref.current!.getJSON());
+      const rendered = new DOMParser().parseFromString(html, 'text/html');
+      const box = Array.from(rendered.querySelectorAll('div')).find(
+        (element) => element.style.height === '20px'
+      );
+
+      expect(box?.childNodes.length).toBe(0);
+    });
+
+    it('keeps a styled text div in a list item as its paragraph', async () => {
+      const source = `<ul><li><div style="padding:4px;background:#eee">Text</div></li></ul>`;
+      const { ref } = await render({ content: source });
+
+      const item = findNode({
+        node: ref.current!.getJSON() as AnyMailyNode,
+        type: 'listItem',
+      });
+
+      expect(
+        item?.content?.map((node) => [node.type, node.content?.[0]?.text])
+      ).toEqual([['paragraph', 'Text']]);
+    });
+
+    it('moves the style of a wrapper div to the body', async () => {
+      const source = `<html><body><div style="background-color:#f4f4f4"><table style="max-width:640px"><tr><td><p>Hi</p></td></tr></table></div></body></html>`;
+      const { ref } = await render({ content: source });
+
+      const document = ref.current!.getJSON() as AnyMailyNode;
+      const body = document.content?.[0];
+
+      expect({
+        background: parseInlineStyles((body?.attrs?.style as string) ?? '')
+          .backgroundColor,
+        children: body?.content?.map((node) => node.type),
+        div: findNode({ node: document, type: 'div' }),
+      }).toEqual({
+        background: '#f4f4f4',
+        children: ['container'],
+        div: null,
+      });
+    });
+
+    it('removes an empty box with backspace', async () => {
+      const { ref } = await render({ content: chart });
+
+      const editor = ref.current!.getEditor();
+      let inside = -1;
+      editor.state.doc.descendants((node, position) => {
+        if (node.type.name === 'div') {
+          inside = position + 2;
+        }
+      });
+      editor.commands.setTextSelection(inside);
+      editor.commands.keyboardShortcut('Backspace');
+
+      expect(
+        findNode({ node: editor.getJSON() as AnyMailyNode, type: 'div' })
+      ).toBe(null);
+    });
+  });
 });

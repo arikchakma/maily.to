@@ -98,8 +98,14 @@ export const InlineImageExtension = Node.create<InlineImageOptions>({
         priority: 60,
         getAttrs: (element) => {
           const parent = element.parentElement;
+          if (!parent) {
+            return false;
+          }
 
-          return parent && INLINE_PARENTS.has(parent.tagName) ? null : false;
+          return INLINE_PARENTS.has(parent.tagName) ||
+            parent.textContent?.trim()
+            ? null
+            : false;
         },
       },
     ];

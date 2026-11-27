@@ -545,6 +545,33 @@ describe('html import', () => {
     expect(JSON.stringify(ref.current!.getJSON())).not.toContain('Preheader');
   });
 
+  it('keeps an icon inline with the text beside it in a cell', async () => {
+    const source = `<table><tr><td style="padding:12px 16px"><img src="https://example.com/icon.png" width="16" height="16" alt="" style="display:inline-block;vertical-align:-3px"><span style="padding-left:8px;font-weight:500">Why it stopped</span></td><td>Now</td></tr></table>`;
+    const { ref } = await render({ content: source });
+
+    const cell = findNode({
+      node: ref.current!.getJSON() as AnyMailyNode,
+      type: 'tableCell',
+    });
+
+    expect(
+      cell?.content?.map((node) => [
+        node.type,
+        node.content?.map((child) => child.type),
+      ])
+    ).toEqual([['paragraph', ['inlineImage', 'text']]]);
+  });
+
+  it('keeps a lone image in a paragraph as a block image', async () => {
+    const { ref } = await render({
+      content: '<p><img src="https://example.com/logo.png" alt="Logo"></p>',
+    });
+
+    expect(
+      findNode({ node: ref.current!.getJSON() as AnyMailyNode, type: 'image' })
+    ).not.toBe(null);
+  });
+
   it('removes the margin from text written straight in a cell', async () => {
     const source = `<table><tr><td style="padding:5px 12px">Invite only <b>now</b><p style="margin:8px">Own</p></td></tr></table>`;
     const { ref } = await render({ content: source });
@@ -590,6 +617,19 @@ describe('html import', () => {
         },
         content: [['paragraph', undefined]],
       });
+    });
+
+    it('keeps a table of many thin columns inside the email', async () => {
+      const cells = `<td style="padding:0 2px 0 1px">${bar}</td>`.repeat(42);
+      const source = `<table style="width:100%;table-layout:fixed"><tr>${cells}</tr></table>`;
+      const { editable } = await render({ content: source });
+
+      const table = editable.querySelector('table');
+      const container = editable.querySelector('[data-node-type="container"]');
+
+      expect(table!.getBoundingClientRect().width).toBeLessThanOrEqual(
+        container!.getBoundingClientRect().width
+      );
     });
 
     it('renders an empty box without its paragraph', async () => {

@@ -41,6 +41,7 @@ export const TableExtension = Table.extend({
   HTMLAttributes: {
     [DATA_NODE_TYPE_KEY]: MAILY_NODE_TYPES.TABLE,
   },
+  cellMinWidth: 0,
   resizable: false,
   View: null,
 });

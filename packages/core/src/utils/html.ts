@@ -45,7 +45,7 @@ const PHRASING_TAGS = new Set([
   'U',
 ]);
 
-const HIDDEN_SELECTORS = ['[data-skip-in-text="true"]', '.preheader'].join(',');
+const TEXT_SKIPPED_SELECTOR = '[data-skip-in-text="true"]';
 
 const INHERITED_PROPERTIES = new Set([
   'color',
@@ -143,8 +143,14 @@ function setRuleStyles(document: Document) {
 }
 
 function removeHidden(document: Document) {
-  for (const element of document.querySelectorAll(HIDDEN_SELECTORS)) {
+  for (const element of document.querySelectorAll('.preheader')) {
     element.remove();
+  }
+
+  for (const element of document.querySelectorAll(TEXT_SKIPPED_SELECTOR)) {
+    if (!element.querySelector('img')) {
+      element.remove();
+    }
   }
 
   for (const element of document.querySelectorAll<HTMLElement>('[style]')) {

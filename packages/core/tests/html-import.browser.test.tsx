@@ -538,6 +538,27 @@ describe('html import', () => {
     });
   });
 
+  it('keeps the image of an email that Maily rendered', async () => {
+    const html = await renderMaily({
+      type: 'doc',
+      content: [
+        {
+          type: 'image',
+          attrs: { src: 'https://example.com/logo.png', alt: 'Acme' },
+        },
+        { type: 'paragraph', content: [{ type: 'text', text: 'Hello' }] },
+      ],
+    } as DocumentNode);
+    const { ref } = await render({ content: html });
+
+    const image = findNode({
+      node: ref.current!.getJSON() as AnyMailyNode,
+      type: 'image',
+    });
+
+    expect(image?.attrs?.src).toBe('https://example.com/logo.png');
+  });
+
   it('drops the hidden preview text a template carries', async () => {
     const source = `<table role="presentation" style="max-width:600px"><tbody><tr><td><div style="display:none" data-skip-in-text="true">Preheader text</div><p>Real content</p></td></tr></tbody></table>`;
     const { ref } = await render({ content: source });

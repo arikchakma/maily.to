@@ -1,3 +1,8 @@
+[![Inboxjot, email for builders and their agents](_static/inboxjot.png)](https://inboxjot.com)
+
+<br />
+<br />
+
 <h1 align="center"><img height="150" src="https://maily.to/brand/icon.svg" /><br> maily.to</h1>
 
 <p align="center">

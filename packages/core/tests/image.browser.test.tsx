@@ -241,6 +241,20 @@ describe('<ImageExtension />', () => {
       });
     });
 
+    it('keeps a lone linked image as a block image', async () => {
+      const { ref } = await render({
+        content:
+          '<a href="https://maily.to/"><img data-node-type="image" ' +
+          'src="https://maily.to/hero.png" width="100%" /></a>',
+      });
+      const image = getContainerContent(ref.current!).at(-1);
+
+      expect({
+        type: image?.type,
+        link: image?.attrs?.externalLink,
+      }).toEqual({ type: 'image', link: 'https://maily.to/' });
+    });
+
     it('keeps an image in a block cell as a block image', async () => {
       const { ref } = await render({
         content: '<td><img src="https://maily.to/hero.png" width="600" /></td>',

@@ -315,6 +315,11 @@ function setLinkedImages(document: Document) {
 
     image.setAttribute('data-external-link', anchor.getAttribute('href') ?? '');
     anchor.removeAttribute('href');
+
+    const parent = anchor.parentElement;
+    if (parent?.childElementCount === 1 && !parent.textContent?.trim()) {
+      anchor.replaceWith(image);
+    }
   }
 }
 

@@ -22,7 +22,7 @@
         "VITE_SUPABASE_ANON_KEY",
         "VITE_APP_URL"
       ],
-      "outputs": [".vercel/**"]
+      "outputs": ["build/**", ".vercel/**"]
     },
     "lint": {
       "dependsOn": ["^build"]

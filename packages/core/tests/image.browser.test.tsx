@@ -255,6 +255,21 @@ describe('<ImageExtension />', () => {
       }).toEqual({ type: 'image', link: 'https://maily.to/' });
     });
 
+    it('keeps a typed image beside other blocks as a block image', async () => {
+      const { ref } = await render({
+        content:
+          '<div data-node-type="container">' +
+          '<img data-node-type="image" src="https://maily.to/hero.png" width="100%" />' +
+          '<h1>Hello</h1></div>',
+      });
+
+      expect(
+        getContainerContent(ref.current!).map((node) => {
+          return node.type;
+        })
+      ).toEqual(['image', 'heading']);
+    });
+
     it('keeps an image in a block cell as a block image', async () => {
       const { ref } = await render({
         content: '<td><img src="https://maily.to/hero.png" width="600" /></td>',

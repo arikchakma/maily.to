@@ -98,7 +98,10 @@ export const InlineImageExtension = Node.create<InlineImageOptions>({
         priority: 60,
         getAttrs: (element) => {
           const parent = element.parentElement;
-          if (!parent) {
+          if (
+            !parent ||
+            element.getAttribute(DATA_NODE_TYPE_KEY) === MAILY_NODE_TYPES.IMAGE
+          ) {
             return false;
           }
 

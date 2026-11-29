@@ -3,7 +3,7 @@
 <br />
 <br />
 
-<h1 align="center"><img height="150" src="apps/web/public/brand/icon.svg" /><br> maily.to</h1>
+<h1 align="center"><img height="150" src="_static/icon.svg" /><br> maily.to</h1>
 
 <p align="center">
   <a href="https://github.com/arikchakma/maily.to/blob/main/license">

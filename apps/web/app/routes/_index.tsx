@@ -1,4 +1,5 @@
 import { Icons } from '~/components/icons';
+import { InboxjotBand } from '~/components/landing/inboxjot-band';
 import type { Route } from './+types/_index';
 import { Link } from 'react-router';
 import { ArrowUpRightIcon, StarIcon } from 'lucide-react';
@@ -76,6 +77,8 @@ export default function Home(props: Route.ComponentProps) {
           </div>
         </div>
       </div>
+
+      <InboxjotBand />
 
       <div className="border-b-8 border-b-black py-24">
         <div className="mx-auto max-w-[1050px] px-7">
@@ -204,6 +207,16 @@ export default function Home(props: Route.ComponentProps) {
               target="_blank"
             >
               Twitter
+              <ArrowUpRightIcon className="ml-2 inline-block h-5 text-red-300" />
+            </a>
+            <span className="mx-3 hidden sm:inline-block">·</span>
+            <a
+              className="inline-flex items-center hover:text-red-300"
+              href="https://inboxjot.com?ref=maily.to"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              Inboxjot
               <ArrowUpRightIcon className="ml-2 inline-block h-5 text-red-300" />
             </a>
           </p>

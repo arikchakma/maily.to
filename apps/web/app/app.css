@@ -5,6 +5,28 @@
     'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+
+  40%,
+  to {
+    background-position: 0 0;
+  }
+}
+
+@utility text-shimmer {
+  color: transparent;
+  background: linear-gradient(110deg, #f13f34 42%, #ffe3df 50%, #f13f34 58%) 0
+    0 / 250% 100%;
+  background-clip: text;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: shimmer 4s ease-in-out infinite;
+  }
+}
+
 @utility no-scrollbar {
   -ms-overflow-style: none; /* IE and Edge */
   scrollbar-width: none; /* Firefox */

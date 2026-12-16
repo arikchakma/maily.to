@@ -11,6 +11,8 @@ import {
 import { Label } from './ui/label';
 import { Input } from './ui/input';
 import { httpGet, httpPost } from '~/lib/http';
+import { DEFAULT_PROVIDER, PROVIDER_LABELS, PROVIDERS } from '~/lib/providers';
+import type { Provider } from '~/lib/providers';
 import {
   queryOptions,
   useMutation,
@@ -24,7 +26,7 @@ import { useEffect } from 'react';
 
 type ApiKeyConfig = {
   apiKey: string;
-  provider: string;
+  provider: Provider;
 };
 
 export function apiKeyQueryOptions() {
@@ -38,7 +40,7 @@ export function apiKeyQueryOptions() {
 
 type ApiKeyConfigDialogProps = {
   apiKey?: string;
-  provider?: string;
+  provider?: Provider;
 };
 
 export function ApiKeyConfigDialog(props: ApiKeyConfigDialogProps) {
@@ -47,7 +49,9 @@ export function ApiKeyConfigDialog(props: ApiKeyConfigDialogProps) {
   const queryClient = useQueryClient();
   const [isOpen, setIsOpen] = useState(false);
   const [apiKey, setApiKey] = useState(defaultApiKey || '');
-  const [provider, setProvider] = useState(defaultProvider || 'resend');
+  const [provider, setProvider] = useState<Provider>(
+    defaultProvider || DEFAULT_PROVIDER
+  );
 
   const { isLoading } = useQuery(apiKeyQueryOptions());
   const { mutateAsync: saveApiKey, isPending } = useMutation({
@@ -61,6 +65,13 @@ export function ApiKeyConfigDialog(props: ApiKeyConfigDialogProps) {
       queryClient.invalidateQueries(apiKeyQueryOptions());
     },
   });
+
+  const handleProviderChange = (nextProvider: Provider) => {
+    const isSavedProvider =
+      nextProvider === (defaultProvider || DEFAULT_PROVIDER);
+    setProvider(nextProvider);
+    setApiKey(isSavedProvider ? defaultApiKey || '' : '');
+  };
 
   const handleSubmit = useCallback(
     (event: FormEvent<HTMLFormElement>) => {
@@ -76,7 +87,7 @@ export function ApiKeyConfigDialog(props: ApiKeyConfigDialogProps) {
 
   useEffect(() => {
     setApiKey(defaultApiKey || '');
-    setProvider(defaultProvider || 'resend');
+    setProvider(defaultProvider || DEFAULT_PROVIDER);
   }, [defaultApiKey, defaultProvider]);
 
   return (
@@ -109,9 +120,15 @@ export function ApiKeyConfigDialog(props: ApiKeyConfigDialogProps) {
               name="provider"
               required
               value={provider}
-              onChange={(event) => setProvider(event.target.value)}
+              onChange={(event) =>
+                handleProviderChange(event.target.value as Provider)
+              }
             >
-              <option value="resend">Resend</option>
+              {PROVIDERS.map((value) => (
+                <option key={value} value={value}>
+                  {PROVIDER_LABELS[value]}
+                </option>
+              ))}
             </select>
           </Label>
           <Label className="font-normal">

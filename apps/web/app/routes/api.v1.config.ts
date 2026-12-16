@@ -3,6 +3,7 @@ import type { Route } from './+types/api.v1.emails.preview';
 import { apiConfigCookie } from '~/lib/api-config.server';
 import { json } from '~/lib/response';
 import { serializeZodError } from '~/lib/errors';
+import { DEFAULT_PROVIDER, PROVIDERS } from '~/lib/providers';
 
 export async function action(args: Route.ActionArgs) {
   const { request } = args;
@@ -12,7 +13,7 @@ export async function action(args: Route.ActionArgs) {
 
   const body = await request.json();
   const schema = z.object({
-    provider: z.literal('resend'),
+    provider: z.enum(PROVIDERS),
     apiKey: z.string().trim(),
   });
 
@@ -42,7 +43,7 @@ export async function loader(args: Route.LoaderArgs) {
 
   const cookieHeader = request.headers.get('Cookie');
   const cookie = await apiConfigCookie.parse(cookieHeader);
-  const provider = cookie?.provider || 'resend';
+  const provider = cookie?.provider || DEFAULT_PROVIDER;
   const apiKey = cookie?.apiKey || '';
 
   return { provider, apiKey };

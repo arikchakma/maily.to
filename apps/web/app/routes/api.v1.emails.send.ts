@@ -1,11 +1,12 @@
 import { migrate, requireContentMigration } from '@maily-to/migration';
 import { render } from '@maily-to/render';
-import { Resend } from 'resend';
 import { z } from 'zod';
 
 import { apiConfigCookie } from '~/lib/api-config.server';
 import { serializeZodError } from '~/lib/errors';
+import { DEFAULT_PROVIDER } from '~/lib/providers';
 import { json } from '~/lib/response';
+import { sendEmail } from '~/lib/send-email.server';
 
 import type { Route } from './+types/api.v1.emails.send';
 
@@ -32,6 +33,7 @@ export async function action(args: Route.ActionArgs) {
 
   const cookieHeader = request.headers.get('Cookie');
   const cookie = await apiConfigCookie.parse(cookieHeader);
+  const provider = cookie?.provider || DEFAULT_PROVIDER;
   const apiKey = cookie?.apiKey || '';
 
   if (!apiKey) {
@@ -53,30 +55,27 @@ export async function action(args: Route.ActionArgs) {
     preview: previewText,
   });
 
-  const resend = new Resend(apiKey);
-
   const enrichedTo = Array.isArray(to)
     ? to
     : to.split(',').map((email) => {
         return email.trim();
       });
-  const { error: sendError } = await resend.emails.send({
-    to: enrichedTo,
-    from,
-    replyTo,
-    subject,
-    html,
-  });
 
-  if (sendError) {
-    return json(
-      {
-        status: 500,
-        message: sendError?.message,
-        errors: [sendError.message],
-      },
-      { status: 500 }
-    );
+  try {
+    await sendEmail({
+      provider,
+      apiKey,
+      from,
+      to: enrichedTo,
+      replyTo: replyTo || undefined,
+      subject,
+      html,
+    });
+  } catch (error) {
+    const message =
+      error instanceof Error ? error.message : 'Failed to send email';
+
+    return json({ status: 500, message, errors: [message] }, { status: 500 });
   }
 
   return { status: 'ok' };

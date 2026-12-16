@@ -232,6 +232,9 @@ importers:
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
+      inboxjot:
+        specifier: ^0.6.1
+        version: 0.6.1
       isbot:
         specifier: ^5
         version: 5.2.2
@@ -3553,6 +3556,10 @@ packages:
   iconv-lite@0.6.3:
     resolution: {integrity: sha512-4fCk79wshMdzMp2rH06qWrJE4iolqLhCUH+OiuIgU++RB0+94NlDL81atO7GX55uUKueo0txHNtvEyI6D7WdMw==}
     engines: {node: '>=0.10.0'}
+
+  inboxjot@0.6.1:
+    resolution: {integrity: sha512-ZMw+6T4evX5l6qWWDzZQrJwh/7AJen/b+S2mEFgv7GR/mDwVPu3hISo3c+cU8JP/zcHwRU3I4vQDGaAgUkAhWQ==}
+    engines: {node: '>=18'}
 
   is-extglob@2.1.1:
     resolution: {integrity: sha512-SbKbANkN603Vi4jEZv49LeVJMn4yGwsbzZworEoyEiutsN3nJYdbO36zfhGJ6QEDpOZIFkDtnq5JRxmvl3jsoQ==}
@@ -6954,6 +6961,8 @@ snapshots:
   iconv-lite@0.6.3:
     dependencies:
       safer-buffer: 2.1.2
+
+  inboxjot@0.6.1: {}
 
   is-extglob@2.1.1: {}
 

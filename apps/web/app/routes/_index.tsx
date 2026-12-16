@@ -27,6 +27,7 @@ import { Link } from 'react-router';
 
 import { Icons } from '~/components/icons';
 import { FeatureAccordion } from '~/components/landing/feature-accordion';
+import { InboxjotBand } from '~/components/landing/inboxjot-band';
 import { TrustedBy } from '~/components/landing/trusted-by';
 
 import type { Route } from './+types/_index';
@@ -84,6 +85,8 @@ export default function Home(_props: Route.ComponentProps) {
           </div>
         </div>
       </div>
+
+      <InboxjotBand />
 
       <div className="border-b-8 border-b-black py-24">
         <div className="mx-auto max-w-5xl px-7 sm:px-10">
@@ -269,6 +272,16 @@ export default function Home(_props: Route.ComponentProps) {
                     target="_blank"
                   >
                     npm
+                  </a>
+                </li>
+                <li>
+                  <a
+                    className="transition-colors hover:text-white"
+                    href="https://inboxjot.com?ref=maily.to"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    Inboxjot
                   </a>
                 </li>
               </ul>

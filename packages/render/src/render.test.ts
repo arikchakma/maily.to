@@ -555,4 +555,19 @@ describe('render', () => {
       expect(result).toBe('Order #ORD-789 for Alice Smith');
     });
   });
+
+  it('should not carry a theme over to later renders', async () => {
+    const content = {
+      type: 'doc',
+      content: [{ type: 'paragraph', content: [{ type: 'text', text: 'Hi' }] }],
+    };
+    const before = await render(content);
+
+    const themed = await render(content, {
+      theme: { colors: { paragraph: '#ff0000' } },
+    });
+
+    expect(themed).toContain('#ff0000');
+    expect(await render(content)).toBe(before);
+  });
 });

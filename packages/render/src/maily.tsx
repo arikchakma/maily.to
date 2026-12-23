@@ -406,6 +406,10 @@ export class Maily {
         addLink(node.attrs?.url);
       }
 
+      if (node.type === 'linkCard') {
+        addLink(node.attrs?.link);
+      }
+
       node.marks?.forEach((mark) => {
         if (mark.type === 'link') {
           addLink(mark.attrs?.href);

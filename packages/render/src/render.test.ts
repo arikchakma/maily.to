@@ -196,6 +196,28 @@ describe('render', () => {
     ]);
   });
 
+  it('should collect link card links so they can be replaced', async () => {
+    const maily = new Maily({
+      type: 'doc',
+      content: [
+        {
+          type: 'section',
+          content: [
+            {
+              type: 'linkCard',
+              attrs: { title: 'Docs', link: 'https://a.com' },
+            },
+          ],
+        },
+      ],
+    });
+
+    expect([...maily.getAllLinks()]).toEqual(['https://a.com']);
+
+    maily.setLinkValue('https://a.com', 'https://b.com');
+    expect(await maily.render()).toContain('href="https://b.com"');
+  });
+
   it("should replace unsubscribe_url in button's href", async () => {
     const content = {
       type: 'doc',

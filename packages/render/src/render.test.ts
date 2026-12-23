@@ -570,4 +570,27 @@ describe('render', () => {
     expect(themed).toContain('#ff0000');
     expect(await render(content)).toBe(before);
   });
+
+  it('should merge a partial theme without changing the defaults', async () => {
+    const content = {
+      type: 'doc',
+      content: [
+        { type: 'paragraph', content: [{ type: 'text', text: 'Hi' }] },
+        { type: 'footer', content: [{ type: 'text', text: 'Bye' }] },
+      ],
+    };
+    const before = await render(content);
+
+    const maily = new Maily(content);
+    maily.setTheme({ fontSize: { footer: { size: '20px' } } });
+    maily.setTheme({
+      font: { fontFamily: 'Lora', fallbackFontFamily: 'serif' },
+    });
+    const themed = await maily.render();
+
+    expect(themed).toContain('font-size:20px;line-height:24px');
+    expect(themed).toContain("font-family: 'Lora'");
+    expect(themed).toContain('#374151');
+    expect(await render(content)).toBe(before);
+  });
 });

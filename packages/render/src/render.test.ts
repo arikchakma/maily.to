@@ -154,6 +154,48 @@ describe('render', () => {
     );
   });
 
+  it('should collect links from nested blocks in document order', () => {
+    const button = (url: string) => ({
+      type: 'button',
+      attrs: { url, text: 'Go' },
+    });
+    const linked = (href: string) => ({
+      type: 'paragraph',
+      content: [
+        {
+          type: 'text',
+          text: 'Go',
+          marks: [{ type: 'link', attrs: { href } }],
+        },
+      ],
+    });
+    const maily = new Maily({
+      type: 'doc',
+      content: [
+        { type: 'section', content: [button('https://a.com')] },
+        {
+          type: 'columns',
+          content: [{ type: 'column', content: [button('https://b.com')] }],
+        },
+        { type: 'repeat', content: [button('https://c.com')] },
+        { type: 'show', content: [button('https://d.com')] },
+        { type: 'footer', content: linked('https://e.com').content },
+        {
+          type: 'section',
+          content: [linked('https://a.com'), button('mailto:x@a.com')],
+        },
+      ],
+    });
+
+    expect([...maily.getAllLinks()]).toEqual([
+      'https://a.com',
+      'https://b.com',
+      'https://c.com',
+      'https://d.com',
+      'https://e.com',
+    ]);
+  });
+
   it("should replace unsubscribe_url in button's href", async () => {
     const content = {
       type: 'doc',

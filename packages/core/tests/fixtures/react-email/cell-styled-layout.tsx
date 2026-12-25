@@ -1,5 +1,4 @@
-import { Body, Column, Container, Row, Text } from '@react-email/components';
-import { render } from '@react-email/render';
+import { Body, Column, Container, Row, Text, render } from 'react-email';
 
 export function CellStyledLayout() {
   return (

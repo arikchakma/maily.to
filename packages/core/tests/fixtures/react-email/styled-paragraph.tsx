@@ -1,5 +1,4 @@
-import { Text } from '@react-email/components';
-import { render } from '@react-email/render';
+import { Text, render } from 'react-email';
 
 const PARAGRAPH_STYLE = {
   background: 'linear-gradient(90deg, #f8fafc, #ffffff)',

@@ -1,5 +1,5 @@
 import { is } from '@maily-to/shared';
-import { Hr } from '@react-email/components';
+import { Hr } from 'react-email';
 
 import { getNodeStyle } from '../lib/styles';
 import type { NodeRenderer } from '../node';

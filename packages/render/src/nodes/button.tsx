@@ -1,5 +1,5 @@
 import { BUTTON_KINDS, is } from '@maily-to/shared';
-import { Button as EmailButton, Column, Row } from '@react-email/components';
+import { Button as EmailButton, Column, Row } from 'react-email';
 
 import { getSafeHref } from '../lib/link';
 import { resolveVariableText } from '../lib/resolve-variable';

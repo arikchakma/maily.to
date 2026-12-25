@@ -1,5 +1,4 @@
-import { Body, Container, Section, Text } from '@react-email/components';
-import { render } from '@react-email/render';
+import { Body, Container, Section, Text, render } from 'react-email';
 
 export function SectionLayout() {
   return (

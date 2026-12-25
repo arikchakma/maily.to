@@ -17,7 +17,8 @@
     "directory": "packages/render"
   },
   "files": [
-    "dist/**"
+    "dist/**",
+    "third-party-licenses.md"
   ],
   "type": "module",
   "sideEffects": false,
@@ -45,8 +46,7 @@
   "dependencies": {
     "@maily-to/migration": "workspace:*",
     "@maily-to/shared": "workspace:*",
-    "@react-email/components": "^1.0.12",
-    "@react-email/render": "^2.1.0",
+    "@react-email/render": "^2.3.2",
     "juice": "^12.1.1",
     "node-html-parser": "^9.0.1"
   },
@@ -54,11 +54,15 @@
     "@maily-to/tsconfig": "workspace:*",
     "@types/react": "catalog:",
     "bumpp": "catalog:",
+    "react-email": "^6.11.23",
     "typescript": "catalog:",
     "vite-plus": "catalog:"
   },
   "peerDependencies": {
     "@tiptap/core": "catalog:",
     "react": "catalog:"
+  },
+  "inlinedDependencies": {
+    "react-email": "6.11.23"
   }
 }

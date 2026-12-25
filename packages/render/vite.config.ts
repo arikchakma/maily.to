@@ -5,6 +5,9 @@ export default defineConfig({
     entry: ['src/index.ts'],
     format: ['cjs', 'esm'],
     sourcemap: true,
+    deps: {
+      onlyBundle: ['react-email'],
+    },
     dts: {
       tsgo: true,
     },

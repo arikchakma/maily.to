@@ -1,5 +1,5 @@
 import { is, parseWidthToPercentage } from '@maily-to/shared';
-import { Column, Img, Row } from '@react-email/components';
+import { Column, Img, Row } from 'react-email';
 
 import { getSafeHref } from '../lib/link';
 import { resolveVariableText } from '../lib/resolve-variable';

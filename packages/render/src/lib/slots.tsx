@@ -1,4 +1,4 @@
-import { Img, Preview } from '@react-email/components';
+import { Img, Preview } from 'react-email';
 
 import type { RenderContext } from '../context';
 import { preview as renderPreview } from './preview';
@@ -9,7 +9,9 @@ export function getPreviewSlot(ctx: RenderContext): React.ReactNode {
     return null;
   }
 
-  return <Preview>{renderPreview({ ctx, preview })}</Preview>;
+  return (
+    <Preview useTitleTag={false}>{renderPreview({ ctx, preview })}</Preview>
+  );
 }
 
 export function getTrackingPixelSlot(ctx: RenderContext): React.ReactNode {

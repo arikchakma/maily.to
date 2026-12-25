@@ -1,5 +1,4 @@
-import { Column, Row, Text } from '@react-email/components';
-import { render } from '@react-email/render';
+import { Column, Row, Text, render } from 'react-email';
 
 export function TwoCellLayout() {
   return (

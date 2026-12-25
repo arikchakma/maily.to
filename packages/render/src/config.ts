@@ -3,8 +3,8 @@ import {
   DEFAULT_FONT_FAMILIES,
   serializeVariableToText,
 } from '@maily-to/shared';
-import type { HtmlProps } from '@react-email/components';
 import type { JSONContent } from '@tiptap/core';
+import type { HtmlProps } from 'react-email';
 
 import type { MetaDescriptor } from './lib/meta';
 

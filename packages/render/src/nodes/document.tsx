@@ -1,5 +1,5 @@
 import { getFontFaceStyle, is } from '@maily-to/shared';
-import { Head, Html } from '@react-email/components';
+import { Head, Html } from 'react-email';
 
 import { registerDocumentFonts } from '../lib/font-face';
 import { meta as renderMeta } from '../lib/meta';

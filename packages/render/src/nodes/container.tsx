@@ -1,5 +1,5 @@
 import { DEFAULT_CONTAINER_MAX_WIDTH, is } from '@maily-to/shared';
-import { Container } from '@react-email/components';
+import { Container } from 'react-email';
 
 import { initSize, insetXFromStyle, parsePxValue } from '../lib/sizing';
 import { getNodeStyle } from '../lib/styles';

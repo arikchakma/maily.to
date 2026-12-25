@@ -1,5 +1,5 @@
 import { getCssDirection, is } from '@maily-to/shared';
-import { Heading } from '@react-email/components';
+import { Heading } from 'react-email';
 
 import { getNodeStyle } from '../lib/styles';
 import type { NodeRenderer } from '../node';

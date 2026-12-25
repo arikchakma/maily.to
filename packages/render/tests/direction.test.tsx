@@ -41,4 +41,45 @@ describe('direction', () => {
       expect(await getHtmlDir(directed(dir))).toBe(expected);
     });
   }
+
+  it('gives the body the direction and language of the email', async () => {
+    const withBody = (dir?: string) => {
+      const document = directed(dir);
+
+      return {
+        ...document,
+        content: [{ type: 'body', content: document.content }],
+      } as DocumentNode;
+    };
+    const getBody = (html: string) => {
+      const root = parse(html);
+
+      return ['body', 'body td'].map((selector) => {
+        const element = root.querySelector(selector);
+
+        return [element?.getAttribute('dir'), element?.getAttribute('lang')];
+      });
+    };
+
+    expect({
+      document: getBody(await render(withBody('rtl'))),
+      htmlProps: getBody(
+        await render(withBody(), { htmlProps: { dir: 'rtl', lang: 'ar' } })
+      ),
+      unset: getBody(await render(withBody())),
+    }).toEqual({
+      document: [
+        ['rtl', 'en'],
+        ['rtl', 'en'],
+      ],
+      htmlProps: [
+        ['rtl', 'ar'],
+        ['rtl', 'ar'],
+      ],
+      unset: [
+        ['ltr', 'en'],
+        ['ltr', 'en'],
+      ],
+    });
+  });
 });

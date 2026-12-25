@@ -586,6 +586,25 @@ describe('render', () => {
     });
   });
 
+  it('does not use the preview text as the email title', async () => {
+    const document: DocumentNode = {
+      type: 'doc',
+      attrs: { version: 2 },
+      content: [
+        {
+          type: 'body',
+          content: [
+            { type: 'paragraph', content: [{ type: 'text', text: 'Hello' }] },
+          ],
+        },
+      ],
+    };
+    const root = parse(await render(document, { preview: 'Preview text' }));
+
+    expect(getPreviewText(root)).toBe('Preview text');
+    expect(root.querySelector('title')).toBeNull();
+  });
+
   it('does not carry a theme over to later renders', async () => {
     const themed: DocumentNode = {
       type: 'doc',

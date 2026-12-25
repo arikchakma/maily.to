@@ -1,5 +1,5 @@
 import { is } from '@maily-to/shared';
-import { Section } from '@react-email/components';
+import { Section } from 'react-email';
 
 import { getNodeStyle, getStyleAlignment } from '../lib/styles';
 import type { NodeRenderer } from '../node';

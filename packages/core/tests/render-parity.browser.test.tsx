@@ -69,6 +69,8 @@ const BLOCKS = [
 
 const DOCUMENT = getDocument(BLOCKS);
 
+const PADDING = ['paddingBottom', 'paddingLeft', 'paddingRight', 'paddingTop'];
+
 const COMPARED = [
   'backgroundColor',
   'borderLeftColor',
@@ -89,10 +91,7 @@ const COMPARED = [
   'marginBottom',
   'marginLeft',
   'marginTop',
-  'paddingBottom',
-  'paddingLeft',
-  'paddingRight',
-  'paddingTop',
+  ...PADDING,
 ];
 
 type ComparedNode = {
@@ -100,6 +99,7 @@ type ComparedNode = {
   emailText?: string;
   editor: string;
   name: string;
+  only?: string[];
   skip?: string[];
   text: string;
 };
@@ -128,7 +128,14 @@ const NODES: ComparedNode[] = [
     name: 'section',
     editor: '[data-node-type="section"]',
     email: 'table',
-    skip: ['display'],
+    skip: ['display', ...PADDING],
+    text: 'Section',
+  },
+  {
+    name: 'section padding',
+    editor: '[data-node-type="section"]',
+    email: 'td',
+    only: PADDING,
     text: 'Section',
   },
   {
@@ -293,14 +300,16 @@ describe('render parity', () => {
           })
         );
 
-        return COMPARED.filter((property) => {
-          return (
-            !node.skip?.includes(property) &&
-            inEditor?.[property] !== inEmail?.[property]
-          );
-        }).map((property) => {
-          return `${node.name} ${property}: editor=${inEditor?.[property]} email=${inEmail?.[property]}`;
-        });
+        return (node.only ?? COMPARED)
+          .filter((property) => {
+            return (
+              !node.skip?.includes(property) &&
+              inEditor?.[property] !== inEmail?.[property]
+            );
+          })
+          .map((property) => {
+            return `${node.name} ${property}: editor=${inEditor?.[property]} email=${inEmail?.[property]}`;
+          });
       });
 
       expect(drift).toEqual([]);

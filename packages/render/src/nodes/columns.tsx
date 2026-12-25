@@ -1,6 +1,6 @@
 import { absoluteFromPercentage, is } from '@maily-to/shared';
-import { Column as EmailColumn, Row, Section } from '@react-email/components';
 import { Fragment } from 'react';
+import { Column as EmailColumn, Row, Section } from 'react-email';
 
 import { calculateColumnLayout } from '../lib/columns';
 import { getNodeStyle } from '../lib/styles';

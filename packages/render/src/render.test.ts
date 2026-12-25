@@ -620,6 +620,48 @@ describe('render', () => {
     });
   });
 
+  it('should put the mobile padding reset on the cell that has the padding', async () => {
+    const paragraph = {
+      type: 'paragraph',
+      content: [{ type: 'text', text: 'Hi' }],
+    };
+    const result = await render({
+      type: 'doc',
+      content: [
+        {
+          type: 'columns',
+          content: [
+            { type: 'column', content: [paragraph] },
+            { type: 'column', content: [paragraph] },
+          ],
+        },
+      ],
+    });
+
+    expect(
+      result.match(/<td class="tab-pad" style="padding-left/g)
+    ).toHaveLength(2);
+  });
+
+  it('should give the body the direction and language of the email', async () => {
+    const maily = new Maily({ type: 'doc', content: [] });
+    maily.setHtmlProps({ dir: 'rtl', lang: 'ar' });
+    const result = await maily.render();
+
+    expect(result).toContain('<body dir="rtl" lang="ar"');
+    expect(result).toContain('<td dir="rtl" lang="ar"');
+  });
+
+  it('should not use the preview text as the email title', async () => {
+    const result = await render(
+      { type: 'doc', content: [] },
+      { preview: 'Preview text' }
+    );
+
+    expect(result).toContain('Preview text');
+    expect(result).not.toContain('<title>');
+  });
+
   it('should not carry a theme over to later renders', async () => {
     const content = {
       type: 'doc',

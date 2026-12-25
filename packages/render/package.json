@@ -8,7 +8,8 @@
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
   "files": [
-    "dist/**"
+    "dist/**",
+    "third-party-licenses.md"
   ],
   "exports": {
     ".": {
@@ -43,7 +44,7 @@
     "email"
   ],
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=20.19.0"
   },
   "devDependencies": {
     "@antfu/utils": "^9.2.0",
@@ -52,13 +53,13 @@
     "@tiptap/core": "^2.11.5",
     "@types/react": "^19.1.10",
     "tsconfig": "workspace:*",
-    "typescript": "^5.9.2"
+    "typescript": "^5.9.2",
+    "react-email": "^6.11.23"
   },
   "dependencies": {
-    "@react-email/components": "^0.5.1",
-    "@react-email/render": "^1.2.1",
     "juice": "^11.0.1",
-    "node-html-parser": "^7.0.1"
+    "node-html-parser": "^7.0.1",
+    "@react-email/render": "^2.3.2"
   },
   "peerDependencies": {
     "react": "^18.0.0 || ^19.0.0"

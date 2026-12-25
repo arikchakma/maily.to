@@ -16,8 +16,11 @@ import {
   Column,
   Section,
   HtmlProps,
-} from '@react-email/components';
-import { renderAsync as reactEmailRenderAsync } from '@react-email/render';
+} from 'react-email';
+import {
+  render as reactEmailRender,
+  type Options as ReactEmailRenderOptions,
+} from '@react-email/render';
 import type { JSONContent } from '@tiptap/core';
 import { deepMerge } from '@antfu/utils';
 import { generateKey } from './utils';
@@ -433,7 +436,7 @@ export class Maily {
   ): Promise<string> {
     const markup = this.markup();
 
-    return reactEmailRenderAsync(markup, options);
+    return reactEmailRender(markup, options as ReactEmailRenderOptions);
   }
 
   /**
@@ -498,8 +501,10 @@ export class Maily {
           />
           {tags}
         </Head>
-        <Body style={bodyStyles}>
-          {preheader ? <Preview>{preheader}</Preview> : null}
+        <Body dir={htmlProps.dir} lang={htmlProps.lang} style={bodyStyles}>
+          {preheader ? (
+            <Preview useTitleTag={false}>{preheader}</Preview>
+          ) : null}
           <Container
             style={{
               width: '100%',
@@ -1635,7 +1640,7 @@ export class Maily {
             paddingLeft,
             paddingRight,
           }}
-          className="tab-pad"
+          tdClassName="tab-pad"
         >
           {this.getMappedContent(node, {
             ...options,

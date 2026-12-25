@@ -266,7 +266,6 @@ export class Maily {
   }
 
   setTheme(theme: Partial<ThemeOptions>) {
-    // deepMerge writes into its first argument, so never pass it a shared object
     this.config.theme = deepMerge(
       {},
       this.config.theme || DEFAULT_THEME,

@@ -40,6 +40,79 @@ describe('link', () => {
     ]);
   });
 
+  it('collects button, link card, and image links from nested blocks', () => {
+    const button = (url: string) => ({
+      type: 'button',
+      attrs: { url, align: 'left', kind: 'filled' },
+      content: [{ type: 'text', text: 'Go' }],
+    });
+    const document = {
+      type: 'doc',
+      attrs: { version: 2 },
+      content: [
+        button('https://example.com/top'),
+        { type: 'section', content: [button('https://example.com/section')] },
+        {
+          type: 'columns',
+          content: [
+            { type: 'column', content: [button('https://example.com/column')] },
+          ],
+        },
+        { type: 'repeat', content: [button('https://example.com/repeat')] },
+        {
+          type: 'section',
+          content: [
+            { type: 'linkCard', attrs: { link: 'https://example.com/card' } },
+            {
+              type: 'image',
+              attrs: {
+                src: 'https://example.com/image.png',
+                externalLink: 'https://example.com/image',
+              },
+            },
+            {
+              type: 'paragraph',
+              content: [
+                {
+                  type: 'inlineImage',
+                  attrs: {
+                    src: 'https://example.com/icon.png',
+                    externalLink: 'https://example.com/icon',
+                  },
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    };
+
+    expect([...links(document)]).toEqual([
+      'https://example.com/top',
+      'https://example.com/section',
+      'https://example.com/column',
+      'https://example.com/repeat',
+      'https://example.com/card',
+      'https://example.com/image',
+      'https://example.com/icon',
+    ]);
+  });
+
+  it('skips blocks with an empty, missing, or variable link', () => {
+    const document = {
+      type: 'doc',
+      content: [
+        { type: 'button', attrs: { url: '' }, content: [] },
+        { type: 'button', content: [] },
+        { type: 'button', attrs: { url: 'cta_url' }, content: [] },
+        { type: 'linkCard', attrs: { link: null } },
+        { type: 'image', attrs: { src: 'https://example.com/image.png' } },
+      ],
+    };
+
+    expect([...links(document)]).toEqual([]);
+  });
+
   it('deduplicates repeated hrefs and drops invalid ones', () => {
     const document = documentWith([
       {

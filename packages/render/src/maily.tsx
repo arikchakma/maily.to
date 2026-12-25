@@ -397,31 +397,24 @@ export class Maily {
     };
 
     const extractLinksFromNode = (node: JSONContent) => {
-      if (node.type === 'button') {
-        const originalLink = node.attrs?.url;
-        if (isValidLink(originalLink) && originalLink) {
-          links.add(originalLink);
-        }
-      } else if (node.content) {
-        node.content.forEach((childNode) => {
-          if (childNode.marks) {
-            childNode.marks.forEach((mark) => {
-              const originalLink = mark.attrs?.href;
-              if (mark.type === 'link' && isValidLink(originalLink)) {
-                links.add(originalLink);
-              }
-            });
-          }
-          if (childNode.content) {
-            extractLinksFromNode(childNode);
-          }
-        });
+      if (node.type === 'button' && isValidLink(node.attrs?.url)) {
+        links.add(node.attrs?.url);
       }
+
+      if (node.type === 'linkCard' && isValidLink(node.attrs?.link)) {
+        links.add(node.attrs?.link);
+      }
+
+      node.marks?.forEach((mark) => {
+        if (mark.type === 'link' && isValidLink(mark.attrs?.href)) {
+          links.add(mark.attrs?.href);
+        }
+      });
+
+      node.content?.forEach(extractLinksFromNode);
     };
 
-    nodes.forEach((childNode) => {
-      extractLinksFromNode(childNode);
-    });
+    nodes.forEach(extractLinksFromNode);
 
     return links;
   }

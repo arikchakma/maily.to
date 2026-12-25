@@ -395,24 +395,18 @@ export class Maily {
       );
     };
 
-    const addLink = (href: string) => {
-      if (isValidLink(href)) {
-        links.add(href);
-      }
-    };
-
     const extractLinksFromNode = (node: JSONContent) => {
-      if (node.type === 'button') {
-        addLink(node.attrs?.url);
+      if (node.type === 'button' && isValidLink(node.attrs?.url)) {
+        links.add(node.attrs?.url);
       }
 
-      if (node.type === 'linkCard') {
-        addLink(node.attrs?.link);
+      if (node.type === 'linkCard' && isValidLink(node.attrs?.link)) {
+        links.add(node.attrs?.link);
       }
 
       node.marks?.forEach((mark) => {
-        if (mark.type === 'link') {
-          addLink(mark.attrs?.href);
+        if (mark.type === 'link' && isValidLink(mark.attrs?.href)) {
+          links.add(mark.attrs?.href);
         }
       });
 

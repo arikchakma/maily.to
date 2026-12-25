@@ -586,6 +586,27 @@ describe('render', () => {
     });
   });
 
+  it('does not carry a theme over to later renders', async () => {
+    const themed: DocumentNode = {
+      type: 'doc',
+      attrs: {
+        version: 2,
+        theme: { paragraph: { color: '#111111' } },
+      },
+      content: [
+        { type: 'paragraph', content: [{ type: 'text', text: 'Hello' }] },
+      ],
+    };
+    const before = await render(themed);
+
+    expect(
+      await render(themed, {
+        theme: { paragraph: { color: '#ff0000' } },
+      })
+    ).toContain('#ff0000');
+    expect(await render(themed)).toBe(before);
+  });
+
   describe('fonts', () => {
     it('declares a font face for the family the body authors', async () => {
       const themed: DocumentNode = {

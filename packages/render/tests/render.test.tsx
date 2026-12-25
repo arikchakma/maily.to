@@ -586,6 +586,23 @@ describe('render', () => {
     });
   });
 
+  it('removes the default browser margin from the body', async () => {
+    const root = parse(
+      await render({
+        type: 'doc',
+        attrs: { version: 2 },
+        content: [
+          { type: 'paragraph', content: [{ type: 'text', text: 'Hello' }] },
+        ],
+      })
+    );
+
+    expect(
+      parseInlineStyles(root.querySelector('body')?.getAttribute('style') ?? '')
+        .margin
+    ).toBe('0');
+  });
+
   it('does not use the preview text as the email title', async () => {
     const document: DocumentNode = {
       type: 'doc',

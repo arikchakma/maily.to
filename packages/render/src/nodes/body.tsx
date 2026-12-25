@@ -18,7 +18,7 @@ export const body: NodeRenderer = (node, ctx) => {
     <Body
       dir={(isShell ? parent.attrs?.dir : null) ?? dir}
       lang={lang}
-      style={getNodeStyle(node.attrs?.style)}
+      style={{ margin: 0, ...getNodeStyle(node.attrs?.style) }}
     >
       {isShell ? getPreviewSlot(ctx) : null}
       {ctx.children(node)}

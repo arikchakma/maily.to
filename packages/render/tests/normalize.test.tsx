@@ -191,7 +191,8 @@ describe('normalize', () => {
           return node.textContent;
         }),
       }).toEqual({
-        background: 'background-color:#0f172a;margin-top:0;margin-bottom:0',
+        background:
+          'background-color:#0f172a;margin:0;margin-top:0;margin-bottom:0',
         bodies: 1,
         containerWidths: 1,
         texts: ['Before', 'In', 'After'],

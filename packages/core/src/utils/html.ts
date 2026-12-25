@@ -358,6 +358,10 @@ function getBodyStyle(document: Document): string | null {
   );
   wrapper.replaceWith(...Array.from(cell.childNodes));
 
+  if (/^0(px)?$/.test(String(merged.margin))) {
+    delete merged.margin;
+  }
+
   return stringifyInlineStyles(merged) || null;
 }
 

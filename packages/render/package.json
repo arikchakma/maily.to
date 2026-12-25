@@ -1,6 +1,6 @@
 {
   "name": "@maily-to/render",
-  "version": "0.2.4",
+  "version": "0.3.0",
   "private": false,
   "description": "A transformer that converts Maily content into HTML email templates.",
   "sideEffects": false,
@@ -52,14 +52,14 @@
     "@maily-to/shared": "workspace:*",
     "@tiptap/core": "^2.11.5",
     "@types/react": "^19.1.10",
+    "react-email": "^6.11.23",
     "tsconfig": "workspace:*",
-    "typescript": "^5.9.2",
-    "react-email": "^6.11.23"
+    "typescript": "^5.9.2"
   },
   "dependencies": {
+    "@react-email/render": "^2.3.2",
     "juice": "^11.0.1",
-    "node-html-parser": "^7.0.1",
-    "@react-email/render": "^2.3.2"
+    "node-html-parser": "^7.0.1"
   },
   "peerDependencies": {
     "react": "^18.0.0 || ^19.0.0"

@@ -267,6 +267,7 @@ export class Maily {
 
   setTheme(theme: Partial<ThemeOptions>) {
     this.config.theme = deepMerge(
+      {},
       this.config.theme || DEFAULT_THEME,
       theme
     ) as ThemeOptions;

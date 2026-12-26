@@ -1511,7 +1511,7 @@ export class Maily {
       return <></>;
     }
 
-    const [newNode, totalWidth] = this.adjustColumnsContent(node);
+    const [newNode, totalWidth] = this.adjustColumnsContent(node, options);
 
     return (
       <Row
@@ -1531,8 +1531,16 @@ export class Maily {
     );
   }
 
-  private adjustColumnsContent(node: JSONContent): [JSONContent, number] {
+  private adjustColumnsContent(
+    node: JSONContent,
+    options?: NodeOptions
+  ): [JSONContent, number] {
     const { content = [] } = node;
+    // Columns inside a section inherit the section's alignment (#194)
+    const parentAlign =
+      options?.parent?.type === 'section'
+        ? options.parent.attrs?.align
+        : undefined;
     const totalWidth = 100;
     const columnsWithWidth = content.filter(
       (c) => c.type === 'column' && Boolean(Number(c.attrs?.width || 0))
@@ -1597,6 +1605,7 @@ export class Maily {
             ...c,
             attrs: {
               ...c.attrs,
+              align: c.attrs?.align ?? parentAlign,
               width: isAutoWidthColumn ? measuredWidth : c.attrs?.width,
 
               isFirstColumn,
@@ -1619,6 +1628,7 @@ export class Maily {
     const { attrs } = node;
     const {
       width,
+      align,
       verticalAlign = 'top',
       paddingLeft = 0,
       paddingRight = 0,
@@ -1639,6 +1649,7 @@ export class Maily {
             margin: 0,
             paddingLeft,
             paddingRight,
+            ...(align ? { textAlign: align } : {}),
           }}
           tdClassName="tab-pad"
         >

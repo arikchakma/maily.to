@@ -699,4 +699,35 @@ describe('render', () => {
     expect(themed).toContain('#374151');
     expect(await render(content)).toBe(before);
   });
+
+  it('should align columns inside a section with the section alignment', async () => {
+    const makeColumns = () => ({
+      type: 'columns',
+      content: [
+        {
+          type: 'column',
+          content: [
+            {
+              type: 'paragraph',
+              content: [{ type: 'text', text: 'Hello' }],
+            },
+          ],
+        },
+      ],
+    });
+
+    const inSection = await render({
+      type: 'doc',
+      content: [
+        { type: 'section', attrs: { align: 'right' }, content: [makeColumns()] },
+      ],
+    });
+    expect(inSection).toContain('text-align:right');
+
+    const standalone = await render({
+      type: 'doc',
+      content: [makeColumns()],
+    });
+    expect(standalone).not.toContain('text-align:right');
+  });
 });

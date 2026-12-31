@@ -1,6 +1,6 @@
 import type { AnyMailyNode, InlineStyle } from '@maily-to/shared';
 
-import { getNodeStyle } from './styles';
+import { getNodeStyle, getStyleAlignment } from './styles';
 
 const ALIGNMENTS = ['center', 'justify', 'left', 'right'];
 const VERTICAL_ALIGNMENTS = ['baseline', 'bottom', 'middle', 'top'];
@@ -24,21 +24,6 @@ function toAllowedKeyword(value: string | undefined, allowed: string[]) {
   return value && allowed.includes(value) ? value : undefined;
 }
 
-function getTableAlignment(style: InlineStyle) {
-  const left = style.marginLeft === 'auto';
-  const right = style.marginRight === 'auto';
-
-  if (left && right) {
-    return 'center';
-  }
-
-  if (left) {
-    return 'right';
-  }
-
-  return right ? 'left' : undefined;
-}
-
 export function getTableAttributes(
   style: InlineStyle | undefined
 ): PresentationalAttributes {
@@ -47,7 +32,7 @@ export function getTableAttributes(
   }
 
   return {
-    align: getTableAlignment(style),
+    align: getStyleAlignment(style),
     bgcolor: style.backgroundColor,
     width: toAttributeLength(style.width),
   };

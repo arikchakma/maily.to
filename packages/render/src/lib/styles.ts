@@ -1,5 +1,5 @@
 import type { InlineStyle } from '@maily-to/shared';
-import { parseInlineStyles } from '@maily-to/shared';
+import { expandInlineStyles, parseInlineStyles } from '@maily-to/shared';
 import type { CSSProperties } from 'react';
 
 export function getNodeStyle(
@@ -17,8 +17,9 @@ export const ANTIALIASED: Pick<
 };
 
 export function getStyleAlignment(style: InlineStyle | undefined) {
-  const start = style?.marginLeft === 'auto';
-  const end = style?.marginRight === 'auto';
+  const { marginLeft, marginRight } = expandInlineStyles(style ?? {});
+  const start = marginLeft === 'auto';
+  const end = marginRight === 'auto';
 
   if (start && end) {
     return 'center';
